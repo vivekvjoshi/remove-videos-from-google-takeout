@@ -18,12 +18,18 @@ This tool is designed to help you upload your clean photo library to services li
 Open your terminal and run the script:
 
 ```bash
+python3 separate_media.py /path/to/takeout_source 
+```
+
+Or specify a custom destination:
+
+```bash
 python3 separate_media.py /path/to/takeout_source /path/to/video_destination
 ```
 
 **Arguments:**
-- `source`: The folder containing your Google Takeout data (can include zip files or extracted folders).
-- `destination`: The folder where you want your videos to be moved.
+- `source`: The folder containing your Google Takeout data.
+- `destination` (Optional): The folder where you want your videos to be moved. If omitted, a `[Source]_Videos` folder will be created automatically next to the source.
 
 ### 3. Dry Run (Recommended)
 Use the `--dry-run` flag to see what will happen without actually moving or extracting files:

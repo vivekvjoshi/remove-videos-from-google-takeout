@@ -38,22 +38,39 @@ def move_file(src_path, dest_root, src_root, dry_run=False):
 def main():
     parser = argparse.ArgumentParser(description="Clean up Google Takeout: Separate videos from photos.")
     parser.add_argument("source", help="Path to the Google Takeout folder (containing photos and videos)")
-    parser.add_argument("destination", help="Path to the destination folder for videos")
+    parser.add_argument("destination", nargs='?', help="Path to the destination folder for videos (optional, defaults to [Source]_Videos)")
     parser.add_argument("--dry-run", action="store_true", help="Simulate the moves without actually moving files")
     
     args = parser.parse_args()
     
     source_dir = Path(args.source).resolve()
-    dest_dir = Path(args.destination).resolve()
     
     if not source_dir.exists():
         print(f"Error: Source directory '{source_dir}' does not exist.")
         sys.exit(1)
+
+    # Determine destination
+    if args.destination:
+        dest_dir = Path(args.destination).resolve()
+    else:
+        # Auto-generate destination name: source_Videos
+        dest_dir = source_dir.parent / f"{source_dir.name}_Videos"
+        print(f"No destination specified. Auto-selecting: {dest_dir}")
         
     print(f"Scanning '{source_dir}' for videos...")
     print(f"Videos will be moved to '{dest_dir}'")
+    
     if args.dry_run:
         print("--- DRY RUN MODE: No files will be moved ---")
+    else:
+        # Create destination directory explicitly
+        if not dest_dir.exists():
+            try:
+                dest_dir.mkdir(parents=True, exist_ok=True)
+                print(f"Created destination directory: {dest_dir}")
+            except Exception as e:
+                print(f"Error creating destination directory '{dest_dir}': {e}")
+                sys.exit(1)
     
     # Pre-scan for zip files and extract them
     zip_files = list(source_dir.rglob('*.zip'))
