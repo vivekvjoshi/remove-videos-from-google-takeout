@@ -61,7 +61,7 @@ def main():
     print(f"Videos will be moved to '{dest_dir}'")
     
     if args.dry_run:
-        print("--- DRY RUN MODE: No files will be moved ---")
+        print("--- DRY RUN MODE: No files will be moved -----")
     else:
         # Create destination directory explicitly
         if not dest_dir.exists():

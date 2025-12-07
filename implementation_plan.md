@@ -1,6 +1,6 @@
 # Implementation Plan - Google Takeout Media Separator
 
-## Goal
+## Goal 
 Separate video files from a Google Takeout directory (which contains photos and videos mixed together) into a separate directory tree, preserving the original folder structure. This allows the user to upload only the photos folder to Amazon Photos while archiving the videos separately.
 
 ## Proposed Solution

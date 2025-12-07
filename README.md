@@ -19,7 +19,7 @@ Open your terminal and run the script:
 
 ```bash
 python3 separate_media.py /path/to/takeout_source 
-```
+``` 
 
 Or specify a custom destination:
 
